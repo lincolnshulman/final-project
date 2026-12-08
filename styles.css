@@ -1,0 +1,598 @@
+/* ==========================================================================
+   THE HISTORY OF RALLY RACING - EXTERNAL STYLESHEET (styles.css)
+   Aesthetic: High-contrast Motorsport, Raw & Sharp Design
+   ========================================================================== */
+
+/* MANDATORY RULE: NO CURVED BORDERS ANYWHERE */
+*, *::before, *::after {
+    box-sizing: border-box;
+    border-radius: 0px !important;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-dark: #121212;
+    --card-bg: #1E1E1E;
+    --panel-bg: #282828;
+    --racer-red: #E50914;
+    --racer-amber: #FF9900;
+    --text-light: #EAEAEA;
+    --text-muted: #A0A0A0;
+    --border-gray: #444444;
+    --heading: #FFFFFF;
+    --text-body: #D1D1D1;
+    --row-even: #181818;
+    --input-bg: #282828;
+}
+
+/* LIGHT THEME: toggled by JS via data-theme on <html> */
+:root[data-theme="light"] {
+    --bg-dark: #F2F2F2;
+    --card-bg: #FFFFFF;
+    --panel-bg: #E6E6E6;
+    --text-light: #1A1A1A;
+    --text-muted: #555555;
+    --border-gray: #BBBBBB;
+    --heading: #111111;
+    --text-body: #2A2A2A;
+    --row-even: #F4F4F4;
+    --input-bg: #FFFFFF;
+    --racer-amber: #B85C00;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--racer-red);
+}
+
+/* Header & Navigation Styling */
+header.site-header {
+    background-color: var(--card-bg);
+    border-bottom: 3px solid var(--racer-red);
+    padding: 1.5rem 2rem;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-stripe {
+    width: 12px;
+    height: 40px;
+    background-color: var(--racer-red);
+}
+
+.brand-title {
+    font-family: 'Courier New', monospace;
+    font-size: 1.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.brand-title span {
+    color: var(--racer-red);
+}
+
+.brand-subtitle {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Navigation Menu */
+nav.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+nav.main-nav a {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background-color: var(--panel-bg);
+    color: var(--text-light);
+    text-decoration: none;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: 1px solid var(--border-gray);
+    transition: all 0.2s ease-in-out;
+}
+
+nav.main-nav a:hover,
+nav.main-nav a.active {
+    background-color: var(--racer-red);
+    color: #FFFFFF;
+    border-color: var(--racer-red);
+}
+
+/* Layout Containers & Typography */
+main.main-content {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    flex-grow: 1;
+}
+
+.section-box {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-gray);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.section-title-wrap {
+    border-left: 4px solid var(--racer-red);
+    padding-left: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-title-wrap.amber {
+    border-left-color: var(--racer-amber);
+}
+
+.tagline {
+    font-family: 'Courier New', monospace;
+    color: var(--racer-amber);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+}
+
+h2 {
+    font-family: 'Courier New', monospace;
+    font-size: 2rem;
+    text-transform: uppercase;
+    color: var(--heading);
+}
+
+h3 {
+    font-family: 'Courier New', monospace;
+    font-size: 1.25rem;
+    color: var(--racer-amber);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    margin-bottom: 1rem;
+    color: var(--text-body);
+}
+
+/* Flexbox Grid Cards Layout */
+.flex-grid {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.flex-card {
+    flex: 1 1 300px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-gray);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-number {
+    font-family: 'Courier New', monospace;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--racer-red);
+    margin-bottom: 0.5rem;
+}
+
+/* Image Placeholder Boxes */
+.img-placeholder {
+    border: 2px dashed var(--racer-amber);
+    background-color: #1A1A1A;
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-family: 'Courier New', monospace;
+    margin: 1.5rem 0;
+}
+
+.img-placeholder .placeholder-title {
+    color: var(--racer-amber);
+    font-weight: bold;
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.img-placeholder .placeholder-path {
+    font-size: 0.75rem;
+    color: #888888;
+}
+
+figcaption {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+/* Quote Box Styling */
+blockquote.rally-quote {
+    background-color: var(--panel-bg);
+    border-left: 3px solid var(--racer-amber);
+    padding: 1rem 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin: 1rem 0;
+}
+
+/* Tables Styling */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table.rally-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+table.rally-table th, 
+table.rally-table td {
+    border: 1px solid var(--border-gray);
+    padding: 12px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+table.rally-table th {
+    background-color: var(--panel-bg);
+    color: var(--racer-amber);
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+table.rally-table tr:nth-child(even) {
+    background-color: var(--row-even);
+}
+
+table.rally-table tr:nth-child(odd) {
+    background-color: var(--card-bg);
+}
+
+/* Video Container */
+.video-responsive {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+    background-color: #000000;
+    border: 1px solid var(--border-gray);
+}
+
+.video-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Form Styling */
+.rally-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 650px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.form-row .form-group {
+    flex: 1 1 250px;
+}
+
+label {
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--text-light);
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-gray);
+    padding: 0.75rem;
+    color: var(--text-light);
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--racer-red);
+}
+
+button.submit-btn {
+    background-color: var(--racer-red);
+    color: #FFFFFF;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 0.85rem 1.5rem;
+    border: 1px solid var(--racer-red);
+    cursor: pointer;
+    align-self: flex-start;
+    transition: all 0.2s ease;
+}
+
+button.submit-btn:hover {
+    background-color: #000000;
+    color: var(--racer-red);
+}
+
+/* Footer Styling */
+footer.site-footer {
+    background-color: var(--card-bg);
+    border-top: 2px solid var(--racer-red);
+    padding: 1.5rem 2rem;
+    margin-top: 2rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin: 0 0.5rem;
+}
+
+.footer-links a:hover {
+    color: var(--racer-amber);
+}
+
+/* MEDIA QUERIES FOR RESPONSIVENESS (Requirement 3) */
+@media screen and (max-width: 768px) {
+    .header-container,
+    .footer-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav.main-nav ul {
+        width: 100%;
+    }
+
+    nav.main-nav a {
+        width: 100%;
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .flex-grid {
+        flex-direction: column;
+    }
+
+    .section-box {
+        padding: 1.25rem;
+    }
+}
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0;
+}
+
+/* ==========================================================================
+   NEW COMPONENTS (theme toggle, controls, cards, quiz, form, lightbox)
+   ========================================================================== */
+.hidden { display: none !important; }
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--racer-red);
+    color: #FFFFFF;
+    padding: 0.5rem 1rem;
+    z-index: 200;
+}
+.skip-link:focus { left: 0; }
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--racer-amber);
+    outline-offset: 2px;
+}
+
+.header-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.theme-btn, .small-btn, .quiz-option {
+    background-color: var(--panel-bg);
+    color: var(--text-light);
+    border: 1px solid var(--border-gray);
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.theme-btn:hover, .small-btn:hover, .quiz-option:hover:not(:disabled) {
+    background-color: var(--racer-red);
+    border-color: var(--racer-red);
+    color: #FFFFFF;
+}
+
+/* Era table controls */
+.table-controls {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-bottom: 0.5rem;
+}
+.table-controls .form-group { flex: 1 1 220px; }
+.result-count {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 0.5rem 0 0;
+}
+
+/* Cards with action buttons */
+.card-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+.like-btn { color: var(--racer-red); }
+
+/* Images */
+.rally-img.zoomable { cursor: zoom-in; border: 1px solid var(--border-gray); }
+figure { margin-top: 1rem; }
+
+/* Lightbox modal */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    z-index: 100;
+    cursor: zoom-out;
+}
+.lightbox img { max-height: 75vh; max-width: 95%; width: auto; }
+.lightbox-caption { color: #EAEAEA; font-family: 'Courier New', monospace; font-size: 0.8rem; text-align: center; margin: 0; }
+.lightbox-close {
+    background: var(--racer-red);
+    color: #FFFFFF;
+    border: none;
+    padding: 0.6rem 1rem;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+}
+
+/* Quiz */
+.quiz-progress, .quiz-best {
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: var(--racer-amber);
+    text-transform: uppercase;
+}
+#quiz-question { font-size: 1.3rem; margin: 0.75rem 0 1rem; color: var(--heading); }
+.quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.quiz-option { text-align: left; padding: 0.9rem 1rem; }
+.quiz-option:disabled { cursor: default; opacity: 0.85; }
+.quiz-option.correct { background-color: #1B7F3B; border-color: #1B7F3B; color: #FFFFFF; opacity: 1; }
+.quiz-option.wrong { background-color: var(--racer-red); border-color: var(--racer-red); color: #FFFFFF; opacity: 1; }
+.quiz-feedback { font-family: 'Courier New', monospace; min-height: 1.5rem; margin-bottom: 1rem; }
+.quiz-feedback.good { color: #2FBF5B; }
+.quiz-feedback.bad { color: var(--racer-red); }
+
+/* Form errors + fan wall */
+.field-error { color: var(--racer-red); font-size: 0.8rem; min-height: 1.1rem; font-family: 'Courier New', monospace; }
+[aria-invalid="true"] { border-color: var(--racer-red) !important; }
+.char-count { font-family: 'Courier New', monospace; font-size: 0.75rem; color: var(--text-muted); text-align: right; }
+.fan-post {
+    background-color: var(--panel-bg);
+    border-left: 3px solid var(--racer-red);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+}
+.fan-post .small-btn { padding: 0.35rem 0.75rem; }
+.wall-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+
+/* Mobile tweaks for new components */
+@media screen and (max-width: 768px) {
+    .header-tools { width: 100%; flex-direction: column; align-items: stretch; }
+    .theme-btn { width: 100%; }
+    #quiz-question { font-size: 1.1rem; }
+}
+
+/* Technical list on origins page (replaces old inline styles) */
+.tech-list {
+    list-style-type: square;
+    padding-left: 1.25rem;
+    color: var(--text-body);
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+}
