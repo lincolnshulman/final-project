@@ -1,15 +1,12 @@
 # History of Rally Racing Website (70 Years of Flat Out)
 
-**Live site:** `https://YOUR-USERNAME.github.io/YOUR-REPO/`
-**Repository:** `https://github.com/YOUR-USERNAME/YOUR-REPO`
-
 ## Project Description
 A multi-page, interactive website exploring 70 years of stage rally: from 1950s endurance roots, through the wild Group B era, to today's hybrid Rally1 cars. Visitors can search and sort a data table, like legendary cars, take a quiz, switch between dark and light themes, and post on a fan wall.
 
 ## Team Members & Roles
 | Name | Role |
 |------|------|
-| *Your Name* | Everything (HTML, CSS, JavaScript, content, deployment) |
+| Lincoln Shulman | Everything (HTML, CSS, JavaScript, content, deployment) |
 
 *(If you worked in a team, list each member and what they built.)*
 
@@ -57,9 +54,3 @@ project-root/
 | DOM manipulation | Creating cards, table rows, quiz options, wall posts, lightbox; toggling classes |
 | Form validation | `initFanForm()` in `script.js` |
 | JSON / localStorage | `data.js` (JSON data); theme, likes, quiz high score and fan wall in localStorage |
-
-## Deployment (GitHub Pages)
-1. Create a GitHub repository and upload all files, including the `images` folder.
-2. Go to **Settings > Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
-3. After a minute, your site is live at `https://YOUR-USERNAME.github.io/YOUR-REPO/`.
-4. Paste both URLs at the top of this README and submit the ZIP to Brightspace.
